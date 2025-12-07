@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по физике: Вес тела. Невесомость. ИСЗ</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Гарантируем читаемость выпадающих списков */
+        select option {
+            color: #000 !important;
+            background-color: #fff !important;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .neon-glow {
+            box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88, inset 0 0 10px #00ff88;
+            animation: neonPulse 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes neonPulse {
+            from { box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88, inset 0 0 10px #00ff88; }
+            to { box-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 60px #00ff88, inset 0 0 20px #00ff88; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .center {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ff88, #00ccff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        .input-field {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        select.input-field {
+            /* Сбросим некоторые стили для select */
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        .btn {
+            padding: 15px 40px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
+        }
+        .timer {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff4444;
+            text-shadow: 0 0 10px #ff4444;
+            margin: 20px 0;
+        }
+        .question-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .question-number {
+            font-size: 1.2em;
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+        .question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .answer-option {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .answer-option:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: #00ff88;
+        }
+        .answer-option.selected {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+            box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88, inset 0 0 10px #00ff88;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00ccff);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        .results {
+            text-align: center;
+            padding: 40px;
+        }
+        .score {
+            font-size: 4em;
+            background: linear-gradient(45deg, #00ff88, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+        .disclaimer {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        .number-input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid #00ff88;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .number-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        .hidden { display: none !important; }
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            h1 { font-size: 2em; }
+            .question-text { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <div x-data="testApp()" x-init="init()" class="container" @keydown.escape.window="endTest()">
+        <!-- Начальный экран -->
+        <div x-show="currentScreen === 'start'" class="center">
+            <h1>🎓 Тест по физике</h1>
+            <div class="glass-effect p-8 w-full max-w-md">
+                <div class="text-2xl mb-6 font-bold text-center">Учитель физики:</div>
+                <div class="text-xl mb-8 p-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl neon-glow">
+                    Кунгозин Даулет Багдашұлы
+                </div>
+                
+                <input 
+                    x-model="studentName" 
+                    placeholder="ФИ учащегося" 
+                    class="input-field mb-4"
+                >
+                
+                <select x-model="studentClass" class="input-field mb-4">
+                    <option value="">Выберите класс</option>
+                    <option value="9Б">9Б</option>
+                    <option value="9В">9В</option>
+                    <option value="9Е">9Е</option>
+                    <option value="9Ж">9Ж</option>
+                    <option value="9З">9З</option>
+                    <option value="9И">9И</option>
+                </select>
+                
+                <select x-model="testVariant" class="input-field mb-6">
+                    <option value="">Выберите вариант</option>
+                    <option value="1">Вариант 1</option>
+                    <option value="2">Вариант 2</option>
+                </select>
+                
+                <div class="disclaimer p-4 mb-6">
+                    <strong>⚠️ Дисклеймер:</strong> Тест автоматически завершается при сворачивании вкладки. 
+                    Одна попытка на тест. Таймер 1.5 мин на вопрос.
+                </div>
+                
+                <button 
+                    @click="startTest()" 
+                    :disabled="!isStartValid()"
+                    class="btn text-xl px-8 py-4 neon-glow"
+                >
+                    Начать тест
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран теста -->
+        <div x-show="currentScreen === 'test'" class="glass-effect p-6" 
+             @visibilitychange="handleVisibilityChange"
+             @blur="handleVisibilityChange"
+             @focus="handleVisibilityChange">
+            
+            <div class="timer" x-text="formatTime(timeLeft)"></div>
+            
+            <div class="progress-bar mb-6">
+                <div class="progress-fill" :style="'width: ' + progress + '%'"></div>
+            </div>
+            
+            <div class="question-number">
+                Вопрос <span x-text="currentQuestion + 1"></span> из <span x-text="totalQuestions"></span>
+            </div>
+            
+            <div class="question-container glass-effect">
+                <div class="question-text" x-html="currentQuestionData.question"></div>
+                
+                <template x-if="currentQuestion < 6">
+                    <template x-for="(option, index) in currentQuestionData.options" :key="index">
+                        <div 
+                            class="answer-option"
+                            :class="{ 'selected': selectedAnswers[currentQuestion] === index }"
+                            @click="selectAnswer(index)"
+                        >
+                            <span x-text="option"></span>
+                        </div>
+                    </template>
+                </template>
+                
+                <template x-if="currentQuestion >= 6">
+                    <div>
+                        <input 
+                            type="number" 
+                            x-model="numericAnswers[currentQuestion]" 
+                            placeholder="Введите ответ" 
+                            class="number-input"
+                            @input="handleNumericInput($event)"
+                        >
+                        <div class="text-sm text-gray-400 mt-2">Введите числовой ответ</div>
+                    </div>
+                </template>
+            </div>
+            
+            <button 
+                @click="nextQuestion()" 
+                :disabled="!isAnswerSelected()"
+                class="btn mt-8 neon-glow"
+            >
+                <span x-text="currentQuestion < 9 ? 'Далее' : 'Завершить тест'"></span>
+            </button>
+        </div>
+
+        <!-- Результаты -->
+        <div x-show="currentScreen === 'results'" class="center results glass-effect p-12">
+            <h2 class="text-3xl mb-8">✅ Тест завершен!</h2>
+            
+            <div class="score" x-text="'Баллы: ' + score + ' / ' + totalQuestions"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 text-xl">
+                <div>ФИО: <span class="font-bold text-green-400" x-text="studentName"></span></div>
+                <div>Класс: <span class="font-bold text-green-400" x-text="studentClass"></span></div>
+                <div>Вариант: <span class="font-bold text-green-400" x-text="'Вариант ' + testVariant"></span></div>
+                <div>Попытка: <span class="font-bold text-green-400">1</span></div>
+            </div>
+            
+            <button @click="restartTest()" class="btn mt-12 text-lg px-12 py-4">
+                Пройти заново
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function testApp() {
+            return {
+                currentScreen: 'start',
+                studentName: '',
+                studentClass: '',
+                testVariant: '',
+                currentQuestion: 0,
+                selectedAnswers: [],
+                numericAnswers: [],
+                score: 0,
+                timeLeft: 90,
+                timer: null,
+                attempt: 1,
+                isTestActive: false,
+
+                questions: {
+                    1: [
+                        {
+                            question: "Что такое вес тела?",
+                            options: [
+                                "Сила притяжения Земли к телу",
+                                "Сила тяжести, действующая на тело",
+                                "Масса тела, умноженная на g",
+                                "Сила инерции тела"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "В чем измеряется вес тела в СИ?",
+                            options: [
+                                "кг",
+                                "Н",
+                                "м/с²",
+                                "Дж"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "Формула веса тела:",
+                            options: [
+                                "P = m",
+                                "P = m·g",
+                                "P = F·s",
+                                "P = m·v"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "Что происходит с весом тела при ускорении лифта вверх?",
+                            options: [
+                                "Уменьшается",
+                                "Увеличивается",
+                                "Не изменяется",
+                                "Становится нулевым"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "Что такое невесомость?",
+                            options: [
+                                "Отсутствие массы",
+                                "Отсутствие веса при наличии силы тяжести",
+                                "Полное отсутствие силы тяжести",
+                                "Свободное падение с ускорением g"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "В невесомости:",
+                            options: [
+                                "Масса тела равна нулю",
+                                "Сила тяжести равна нулю",
+                                "Вес тела равен нулю",
+                                "Тело не движется"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "ИСЗ массой 500 кг движется по круговой орбите с высотой 400 км. Найдите линейную скорость (R⊕=6400 км). Ответ в м/с.",
+                            correct: 7660
+                        },
+                        {
+                            question: "Масса ИСЗ 1000 кг, высота орбиты 300 км. Найдите период обращения T (в минутах). (R⊕=6400 км, g=9.8 м/с²)",
+                            correct: 91
+                        },
+                        {
+                            question: "ИСЗ на высоте 500 км. Найдите ускорение свободного падения g′ на орбите (R⊕=6.4×10⁶ м).",
+                            correct: 8
+                        },
+                        {
+                            question: "ИСЗ движется на высоте 600 км. Найдите первую космическую скорость на этой высоте (в км/с). (R⊕=6400 км, g=9.8 м/с²)",
+                            correct: 7.5
+                        }
+                    ],
+                    2: [
+                        {
+                            question: "Вес тела равен:",
+                            options: [
+                                "m·a",
+                                "F·t",
+                                "m·g",
+                                "G·M/m"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "При ускорении лифта вниз вес тела:",
+                            options: [
+                                "Увеличивается",
+                                "Уменьшается",
+                                "Не изменяется",
+                                "Зависит от массы"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "Невесомость возникает при:",
+                            options: [
+                                "a = 0",
+                                "a = g вверх",
+                                "a = g вниз",
+                                "Полете по орбите"
+                            ],
+                            correct: 2
+                        },
+                        {
+                            question: "В космосе на орбите космонавт испытывает:",
+                            options: [
+                                "Отсутствие массы",
+                                "Невесомость",
+                                "Увеличенный вес",
+                                "Обычный вес"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "Центростремительное ускорение ИСЗ создается:",
+                            options: [
+                                "Двигателями",
+                                "Силой тяжести Земли",
+                                "Атмосферным сопротивлением",
+                                "Магнитным полем"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "Условие движения ИСЗ по круговой орбите:",
+                            options: [
+                                "mv²/r = mg",
+                                "mv²/r = GmM/r²",
+                                "F = ma",
+                                "T = 2πr/v"
+                            ],
+                            correct: 1
+                        },
+                        {
+                            question: "ИСЗ на высоте 200 км. Найдите скорость v (R⊕=6400 км, g=9.8 м/с²). Ответ в км/с.",
+                            correct: 8
+                        },
+                        {
+                            question: "Период обращения ИСЗ на высоте h равен 90 минут. Найдите h (R⊕=6370 км). Ответ в км.",
+                            correct: 320
+                        },
+                        {
+                            question: "Масса ИСЗ 2000 кг на высоте 400 км. Вес на Земле 20000 Н. Найдите вес на орбите. Ответ 0.",
+                            correct: 0
+                        },
+                        {
+                            question: "На какой высоте ускорение свободного падения составляет 7 м/с²? (R⊕=6400 км, g₀=9.8 м/с²). Ответ в км.",
+                            correct: 1000
+                        }
+                    ]
+                },
+
+                init() {
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.hidden && this.isTestActive) {
+                            this.endTest();
+                        }
+                    });
+                    
+                    window.addEventListener('blur', () => {
+                        if (this.isTestActive) {
+                            this.endTest();
+                        }
+                    });
+                },
+
+                isStartValid() {
+                    return this.studentName && this.studentClass && this.testVariant;
+                },
+
+                startTest() {
+                    if (!this.isStartValid()) return;
+                    
+                    this.currentScreen = 'test';
+                    this.currentQuestion = 0;
+                    this.selectedAnswers = new Array(10).fill(null);
+                    this.numericAnswers = new Array(10).fill('');
+                    this.score = 0;
+                    this.isTestActive = true;
+                    this.startTimer();
+                },
+
+                startTimer() {
+                    this.timeLeft = 90;
+                    this.timer = setInterval(() => {
+                        if (this.timeLeft > 0) {
+                            this.timeLeft--;
+                        } else {
+                            this.nextQuestion();
+                        }
+                    }, 1000);
+                },
+
+                selectAnswer(index) {
+                    this.selectedAnswers[this.currentQuestion] = index;
+                },
+
+                handleNumericInput(event) {
+                    this.numericAnswers[this.currentQuestion] = event.target.value;
+                },
+
+                isAnswerSelected() {
+                    if (this.currentQuestion < 6) {
+                        return this.selectedAnswers[this.currentQuestion] !== null;
+                    } else {
+                        return this.numericAnswers[this.currentQuestion] !== '';
+                    }
+                },
+
+                nextQuestion() {
+                    clearInterval(this.timer);
+                    this.checkAnswer();
+                    
+                    if (this.currentQuestion < 9) {
+                        this.currentQuestion++;
+                        this.startTimer();
+                    } else {
+                        this.showResults();
+                    }
+                },
+
+                checkAnswer() {
+                    const correctAnswer = this.currentQuestionData.correct;
+                    
+                    if (this.currentQuestion < 6) {
+                        if (this.selectedAnswers[this.currentQuestion] == correctAnswer) {
+                            this.score++;
+                        }
+                    } else {
+                        const userAnswer = parseFloat(this.numericAnswers[this.currentQuestion]);
+                        if (!isNaN(userAnswer) && Math.abs(userAnswer - correctAnswer) <= 0.1) {
+                            this.score++;
+                        }
+                    }
+                },
+
+                get currentQuestionData() {
+                    return this.questions[this.testVariant][this.currentQuestion];
+                },
+
+                get totalQuestions() {
+                    return 10;
+                },
+
+                get progress() {
+                    return ((this.currentQuestion + 1) / this.totalQuestions) * 100;
+                },
+
+                formatTime(seconds) {
+                    const mins = Math.floor(seconds / 60);
+                    const secs = seconds % 60;
+                    return `${mins}:${secs.toString().padStart(2, '0')}`;
+                },
+
+                showResults() {
+                    this.isTestActive = false;
+                    clearInterval(this.timer);
+                    this.currentScreen = 'results';
+                },
+
+                endTest() {
+                    this.isTestActive = false;
+                    clearInterval(this.timer);
+                    alert('Тест завершен автоматически (вкладка свернута)');
+                    this.showResults();
+                },
+
+                restartTest() {
+                    this.currentScreen = 'start';
+                    this.studentName = '';
+                    this.studentClass = '';
+                    this.testVariant = '';
+                    this.currentQuestion = 0;
+                    this.selectedAnswers = [];
+                    this.numericAnswers = [];
+                    this.score = 0;
+                    this.timeLeft = 90;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
